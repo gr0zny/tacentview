@@ -60,6 +60,16 @@ jobs:
         cmake --build build --config Release --target install --parallel
         echo '*** Done Building ***'
 
+    - name: Verify release archive contents
+      run: |
+        $archive = Get-ChildItem "build/ViewerInstall/Package/tacentview_*.zip"
+        $contents = tar -tf $archive.FullName
+        foreach ($extension in "exe", "pdb") {
+          if (-not ($contents -match "\.$extension$")) {
+            throw "Release archive is missing a .$extension file."
+          }
+        }
+
     - name: Upload Windows artifact
       uses: actions/upload-artifact@v6
       with:

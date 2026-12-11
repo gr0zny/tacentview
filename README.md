@@ -74,7 +74,7 @@ The 'transparent work area' option in the preferences allows you to see right th
 
 For convenience pre-built binaries are available for Windows and Ubuntu/Debian in the [Releases Page](https://github.com/bluescan/tacentview/releases). Other Linuxes (Lini?) can use the [Snap Store Release](https://snapcraft.io/tacentview). If you want to build from source after cloning, the [Build Instructions](https://github.com/bluescan/tacentview/wiki/Building) are in the Wiki. It uses CMAKE with modern configuration scripts.
 
-Windows release packages are built by the **Build** workflow and include the executable, runtime DLLs, and PDB symbols. To create a release, update `VIEWER_VERSION` in `Src/Version.cmake.h` and push a tag matching that version (for example, `v1.0.49`). The same release can also be created from the workflow's manual run form by entering the matching tag.
+Windows release packages are built by the **Build** workflow and include the executable and PDB symbols, plus runtime DLLs when a future dependency is dynamically linked. To create a release, update `VIEWER_VERSION` in `Src/Version.cmake.h` and push a tag matching that version (for example, `v1.0.49`). The same release can also be created from the workflow's manual run form by entering the matching tag.
 
 
 ## Credit and Thanks
