@@ -1,6 +1,7 @@
 cd @VIEWER_PACKAGE_DIR@
 
 $VersionString="@PROJECT_VERSION_MAJOR@.@PROJECT_VERSION_MINOR@.@PROJECT_VERSION_PATCH@"
+$BuildDir="@CMAKE_BINARY_DIR@"
 Write-Output "CreateZipPS: Version ${VersionString}"
 
 $PackageName="tacentview_${VersionString}"
@@ -13,6 +14,11 @@ New-Item $PackageName -itemtype directory
 New-Item "$($PackageName)\\Assets" -itemtype directory
 
 Copy-Item -Path "..\\tacentview.exe" -Destination "$($PackageName)\\"
+Get-ChildItem -Path $BuildDir -File |
+	Where-Object { $_.Extension -in ".dll", ".pdb" } |
+	ForEach-Object {
+		Copy-Item -Path $_.FullName -Destination "$($PackageName)\\"
+	}
 
 # png txt ttf 
 Copy-Item -Path "..\\Assets\\*.png" -Destination "$($PackageName)\\Assets"
